@@ -192,7 +192,7 @@
       app.innerHTML = "";
       const doneCount = COURSES.filter(c => doneMap[c.code]).length;
       const pct = Math.round((doneCount / COURSES.length) * 100);
-      document.getElementById("stats").textContent = Completed: ${doneCount} / ${COURSES.length} (${pct}%);
+      document.getElementById("stats").textContent = `Completed: ${doneCount} / ${COURSES.length} (${pct}%)`;
 
       const filtered = COURSES.filter(c => {
         if (currentFilter === "p1") return c.phase === "p1";
@@ -215,7 +215,7 @@
         app.appendChild(h);
 
         const table = document.createElement("table");
-        table.innerHTML = 
+        table.innerHTML = `
           <thead>
             <tr>
               <th class="col-check">Done</th>
@@ -227,14 +227,14 @@
             </tr>
           </thead>
           <tbody></tbody>
-        ;
+        `;
         const tbody = table.querySelector("tbody");
         for (const c of g.items) {
           const isDone = !!doneMap[c.code];
           const isFast = c.tag.includes("UET-Fast");
           const tr = document.createElement("tr");
           if (isDone) tr.className = "done";
-          tr.innerHTML = 
+          tr.innerHTML = `
             <td class="col-check"><input type="checkbox" ${isDone ? "checked" : ""} /></td>
             <td class="col-num">${String(c.num).padStart(2, "0")}</td>
             <td class="col-code">${c.code}</td>
@@ -244,7 +244,7 @@
               
               ${c.ext ? `<a href="${c.ext}" target="_blank">OCW</a>` : ""}
             </td>
-          ;
+          `;
           tr.querySelector("input").addEventListener("change", (e) => {
             doneMap[c.code] = e.target.checked;
             save();
