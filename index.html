@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MIT OpenCourseWare — Full Combo 44 Courses</title>
+  <style>
+    :root {
+      --mit-red: #750014;
+      --mit-red-bright: #a31f34;
+      --ocw-blue: #126f9a;
+      --bg: #ffffff;
+      --surface: #f5f5f5;
+      --border: #dcdcdc;
+      --text: #1c1c1c;
+      --muted: #595959;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 15px;
+      line-height: 1.5;
+    }
+    .topbar {
+      background: #1b1b1b;
+      color: #ffffff;
+      border-bottom: 4px solid var(--mit-red);
+      padding: 14px 24px;
+    }
+    .topbar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .brand {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+    .brand span { color: #ff6b7f; font-weight: 400; }
+    .stats { font-size: 0.9rem; color: #d4d4d4; }
+    .container { max-width: 1040px; margin: 0 auto; padding: 24px; }
+    h1 { margin: 0 0 6px; font-size: 1.6rem; font-weight: 700; color: #111; }
+    .lead { margin: 0 0 18px; color: var(--muted); font-size: 0.95rem; }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 20px;
+    }
+    .tab {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      font-size: 0.88rem;
+      cursor: pointer;
+      border-radius: 3px;
+    }
+    .tab:hover { background: #eaeaea; }
+    .tab.active {
+      background: var(--mit-red);
+      color: #ffffff;
+      border-color: var(--mit-red);
+      font-weight: 600;
+    }
+    .group-title {
+      margin: 26px 0 8px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--mit-red);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 5px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 12px;
+    }
+    th, td {
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid #ececec;
+      vertical-align: middle;
+    }
+    th {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      font-weight: 600;
+    }
+    tr:hover td { background: #fafafa; }
+    tr.done td { color: var(--muted); background: #fcfcfc; }
+    tr.done a.course-link { color: var(--muted); text-decoration: line-through; }
+    .col-check { width: 36px; text-align: center; }
+    .col-num { width: 52px; color: var(--muted); font-size: 0.88rem; }
+    .col-code { width: 115px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.88rem; font-weight: 600; color: #333; }
+    .col-pace { width: 105px; font-size: 0.82rem; }
+    .col-links { width: 125px; text-align: right; font-size: 0.85rem; white-space: nowrap; }
+    a.course-link {
+      color: var(--ocw-blue);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    a.course-link:hover { text-decoration: underline; color: var(--mit-red-bright); }
+    .col-links a {
+      color: var(--muted);
+      text-decoration: none;
+      margin-left: 10px;
+    }
+    .col-links a:hover { color: var(--ocw-blue); text-decoration: underline; }
+    .badge {
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 2px;
+      font-size: 0.78rem;
+      background: #f0f0f0;
+      color: #444;
+      border: 1px solid #dcdcdc;
+    }
+    .badge.fast {
+      background: #fff8e6;
+      color: #8a5300;
+      border-color: #f0d58c;
+    }
+    input[type="checkbox"] { width: 15px; height: 15px; cursor: pointer; accent-color: var(--mit-red); }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">MIT <span>OpenCourseWare · Full Combo 44 Courses</span></div>
+      <div class="stats" id="stats">Completed: 0 / 44 (0%)</div>
+    </div>
+  </div>
+  <div class="container">
+    <h1>Full Combo 44 Courses — Math-First Curriculum</h1>
+    <p class="lead">Phase 1: 23 Mathematics Courses (#01–#23) &rarr; Phase 2: 21 CS, AI, Science &amp; HASS Courses (#24–#44).</p>
+    <div class="tabs">
+      <button class="tab active" data-filter="all">All Courses (44)</button>
+      <button class="tab" data-filter="p1">Phase 1: Mathematics (23)</button>
+      <button class="tab" data-filter="p2">Phase 2: CS / AI / HASS (21)</button>
+      <button class="tab" data-filter="todo">Remaining</button>
+    </div>
+    <div id="app"></div>
+  </div>
+  <script>
+    const COURSES = [{"num": 1, "code": "18.01", "title": "Single Variable Calculus", "tag": "Science GIR #1 · UET-Fast", "folder": "./01_Y1-Fall/01_18.01SC_Single_Variable_Calculus/index.html", "notes": "./01_Y1-Fall/01_18.01SC_Single_Variable_Calculus/STUDY_NOTES.md", "ext": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/", "phase": "p1", "group": "Tầng 1 — Nền tảng Tính toán (#01 → #06)"}, {"num": 2, "code": "18.02", "title": "Multivariable Calculus", "tag": "Science GIR #3 · UET-Fast", "folder": "./02_Y1-Spring/05_18.02SC_Multivariable_Calculus/index.html", "notes": "./02_Y1-Spring/05_18.02SC_Multivariable_Calculus/STUDY_NOTES.md", "ext": "https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/", "phase": "p1", "group": "Tầng 1 — Nền tảng Tính toán (#01 → #06)"}, {"num": 3, "code": "18.06", "title": "Linear Algebra", "tag": "6-4 Fundamental #3, REST #2 · UET-Fast", "folder": "./03_Y2-Fall/09_18.06_Linear_Algebra/index.html", "notes": "./03_Y2-Fall/09_18.06_Linear_Algebra/STUDY_NOTES.md", "ext": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/", "phase": "p1", "group": "Tầng 1 — Nền tảng Tính toán (#01 → #06)"}, {"num": 4, "code": "6.1200[J]", "title": "Mathematics for Computer Science", "tag": "6-4 Fundamental #4, REST #1 · Mới/Sâu", "folder": "./03_Y2-Fall/10_6.1200J_Math_for_CS/index.html", "notes": "./03_Y2-Fall/10_6.1200J_Math_for_CS/STUDY_NOTES.md", "ext": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/", "phase": "p1", "group": "Tầng 1 — Nền tảng Tính toán (#01 → #06)"}, {"num": 5, "code": "6.3700", "title": "Introduction to Probability (6.041SC)", "tag": "6-4 Fundamental #6 · UET-Fast/Sâu", "folder": "./04_Y2-Spring/14_6.3700_Probability_6.041SC/index.html", "notes": "./04_Y2-Spring/14_6.3700_Probability_6.041SC/STUDY_NOTES.md", "ext": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/", "phase": "p1", "group": "Tầng 1 — Nền tảng Tính toán (#01 → #06)"}, {"num": 6, "code": "18.03", "title": "Differential Equations", "tag": "Unrestricted Elective #1 · Mới/Sâu", "folder": "./04_Y2-Spring/15_18.03_Differential_Equations/index.html", "notes": "./04_Y2-Spring/15_18.03_Differential_Equations/STUDY_NOTES.md", "ext": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/", "phase": "p1", "group": "Tầng 1 — Nền tảng Tính toán (#01 → #06)"}, {"num": 7, "code": "18.100A", "title": "Real Analysis", "tag": "SB · Mới/Sâu — bệ phóng cho toàn bộ Grad Math", "folder": "./05_Y3-Fall/19_18.100A_Real_Analysis/index.html", "notes": "./05_Y3-Fall/19_18.100A_Real_Analysis/STUDY_NOTES.md", "ext": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/", "phase": "p1", "group": "Tầng 2 — Chuyển sang Toán Chứng minh (#07 → #09)"}, {"num": 8, "code": "18.701", "title": "Algebra I", "tag": "Bridge · Mới/Sâu — nối sau 18.06, 18.100A; tiên quyết 18.338", "folder": "./09_Grad-Bridge/33_18.701_Algebra_I/index.html", "notes": "./09_Grad-Bridge/33_18.701_Algebra_I/STUDY_NOTES.md", "ext": "https://ocw.mit.edu/courses/18-701-algebra-i-fall-2010/", "phase": "p1", "group": "Tầng 2 — Chuyển sang Toán Chứng minh (#07 → #09)"}, {"num": 9, "code": "18.102", "title": "Introduction to Functional Analysis", "tag": "Theory · Mới/Sâu — học ngay khi 18.100A & 18.701 đang nóng: Lebesgue, L^p, Banach/Hilbert/RKHS, Spectral Theorem", "folder": "./11_AI_Theory_Pillars/43_18.102_Functional_Analysis/index.html", "notes": "./11_AI_Theory_Pillars/43_18.102_Functional_Analysis/STUDY_NOTES.md", "ext": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/", "phase": "p1", "group": "Tầng 2 — Chuyển sang Toán Chứng minh (#07 → #09)"}, {"num": 10, "code": "6.C571[J]", "title": "Optimization Methods (15.093J)", "tag": "SB · Mới/Sâu — nối từ 18.06, 6.3900", "folder": "./06_Y3-Spring/21_6.C571J_Optimization_Methods_15.093J/index.html", "notes": "./06_Y3-Spring/21_6.C571J_Optimization_Methods_15.093J/STUDY_NOTES.md", "ext": "https://ocw.mit.edu/courses/15-093j-optimization-methods-fall-2009/", "phase": "p1", "group": "Tầng 3 — Tối ưu hóa (#10 → #11)"}, {"num": 11, "code": "6.7220[J]", "title": "(15.084) Nonlinear Optimization", "tag": "Theory · Mới/Sâu — nối thẳng sau 6.C571J & 18.102: First-order, Subgradient, KKT, Convex Duality", "folder": "./11_AI_Theory_Pillars/42_6.7220J_Nonlinear_Optimization/index.html", "notes": "./11_AI_Theory_Pillars/42_6.7220J_Nonlinear_Optimization/STUDY_NOTES.md", "ext": "https://ocw.mit.edu/courses/6-7220j-nonlinear-optimization-spring-2025/", "phase": "p1", "group": "Tầng 3 — Tối ưu hóa (#10 → #11)"}, {"num": 12, "code": "18.440", "title": "(18.600) Probability and Random Variables", "tag": "Bridge · Mới/Sâu — nâng 6.3700 lên chuẩn chứng minh Toán", "folder": "./09_Grad-Bridge/34_18.440_Probability_18.600/index.html", "notes": "./09_Grad-Bridge/34_18.440_Probability_18.600/STUDY_NOTES.md", "ext": "https://ocw.mit.edu/courses/18-440-probability-and-random-variables-spring-2014/", "phase": "p1", "group": "Tầng 4 — Xác suất, Thông tin & Thống kê ML (#12 → #18)"}, {"num": 13, "code": "18.650", "title": "Statistics for Applications", "tag": "SB · UET-Fast/Sâu — cộng hưởng UET.CS6000, nối sau 18.440", "folder": "./06_Y3-Spring/22_18.650_Statistics_for_Applications/index.html", "notes": "./06_Y3-Spring/22_18.650_Statistics_for_Applications/STUDY_NOTES.md", "ext": "https://ocw.mit.edu/courses/18-650-statistics-for-applications-fall-2016/", "phase": "p1", "group": "Tầng 4 — Xác suất, Thông tin & Thống kê ML (#12 → #18)"}, {"num": 14, "code": "18.675", "title": "(18.175) Theory of Probability", "tag": "SM #1 · Mới/Sâu — Martingales, Brownian Motion sau 18.102 & 18.440", "folder": "./10_SM-Math-Data/35_18.675_Theory_of_Probability_18.175/index.html", "notes": "./10_SM-Math-Data/35_18.675_Theory_of_Probability_18.175/STUDY_NOTES.md", "ext": "https://ocw.mit.edu/courses/18-175-theory-of-probability-spring-2014/", "phase": "p1", "group": "Tầng 4 — Xác suất, Thông tin & Thống kê ML (#12 → #18)"}, {"num": 15, "code": "6.7470", "title": "(6.441) Information Theory", "tag": "Theory · Mới/Sâu — Entropy, KL, Large Deviations, Channel Coding sau 18.675", "folder": "./11_AI_Theory_Pillars/44_6.7470_Information_Theory_6.441/index.html", "notes": "./11_AI_Theory_Pillars/44_6.7470_Information_Theory_6.441/STUDY_NOTES.md", "ext": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/", "phase": "p1", "group": "Tầng 4 — Xác suất, Thông tin & Thống kê ML (#12 → #18)"}, {"num": 16, "code": "18.655", "title": "Mathematical Statistics", "tag": "SM #2 · Mới/Sâu — Decision theory, Asymptotics sau 18.650, 18.675, 6.7470", "folder": "./10_SM-Math-Data/36_18.655_Mathematical_Statistics/index.html", "notes": "./10_SM-Math-Data/36_18.655_Mathematical_Statistics/STUDY_NOTES.md", "ext": "https://ocw.mit.edu/courses/18-655-mathematical-statistics-spring-2016/", "phase": "p1", "group": "Tầng 4 — Xác suất, Thông tin & Thống kê ML (#12 → #18)"}, {"num": 17, "code": "18.656[J]", "title": "(18.S997) High-Dimensional Statistics (Non-Asymptotic Approach)", "tag": "SM #3 · Mới/Sâu — Concentration, Sub-Gaussian, Minimax bounds", "folder": "./10_SM-Math-Data/37_18.656J_NonAsymptotic_Stats_18.S997/index.html", "notes": "./10_SM-Math-Data/37_18.656J_NonAsymptotic_Stats_18.S997/STUDY_NOTES.md", "ext": "https://ocw.mit.edu/courses/18-s997-high-dimensional-statistics-spring-2015/", "phase": "p1", "group": "Tầng 4 — Xác suất, Thông tin & Thống kê ML (#12 → #18)"}, {"num": 18, "code": "18.657", "title": "Topics in Statistics: Mathematics of Machine Learning", "tag": "SM #4 · Mới/Sâu — ERM, VC, Rademacher, RKHS sau 18.102, 6.7220J, 18.656J", "folder": "./10_SM-Math-Data/38_18.657_Math_of_Machine_Learning/index.html", "notes": "./10_SM-Math-Data/38_18.657_Math_of_Machine_Learning/STUDY_NOTES.md", "ext": "https://ocw.mit.edu/courses/18-657-mathematics-of-machine-learning-fall-2015/", "phase": "p1", "group": "Tầng 4 — Xác suất, Thông tin & Thống kê ML (#12 → #18)"}, {"num": 19, "code": "18.065", "title": "Matrix Methods in Data Analysis, Signal Processing, and ML", "tag": "SB · Mới/Sâu — SVD, Spectral & Matrix Calculus trước 18.338", "folder": "./07_Y4-Fall/26_18.065_Matrix_Methods_ML/index.html", "notes": "./07_Y4-Fall/26_18.065_Matrix_Methods_ML/STUDY_NOTES.md", "ext": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/", "phase": "p1", "group": "Tầng 5 — Ma trận chiều cao & Lý thuyết Tính toán (#19 → #23)"}, {"num": 20, "code": "18.338", "title": "Eigenvalues of Random Matrices", "tag": "SM #5 · Mới/Sâu — Wigner, Marchenko-Pastur, Free probability sau 18.701, 18.102, 18.065, 18.675", "folder": "./10_SM-Math-Data/40_18.338_Random_Matrices/index.html", "notes": "./10_SM-Math-Data/40_18.338_Random_Matrices/STUDY_NOTES.md", "ext": "https://ocw.mit.edu/courses/18-338j-infinite-random-matrix-theory-fall-2004/", "phase": "p1", "group": "Tầng 5 — Ma trận chiều cao & Lý thuyết Tính toán (#19 → #23)"}, {"num": 21, "code": "18.404", "title": "Theory of Computation", "tag": "SB · Mới/Sâu — nối sau 6.1220J & 24.241", "folder": "./07_Y4-Fall/25_18.404J_Theory_of_Computation/index.html", "notes": "./07_Y4-Fall/25_18.404J_Theory_of_Computation/STUDY_NOTES.md", "ext": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/", "phase": "p1", "group": "Tầng 5 — Ma trận chiều cao & Lý thuyết Tính toán (#19 → #23)"}, {"num": 22, "code": "18.226", "title": "Probabilistic Methods in Combinatorics", "tag": "SM #6 · Mới/Sâu — Concentration rời rạc, Entropy method sau 6.7470 & 18.656J", "folder": "./10_SM-Math-Data/39_18.226_Probabilistic_Combinatorics/index.html", "notes": "./10_SM-Math-Data/39_18.226_Probabilistic_Combinatorics/STUDY_NOTES.md", "ext": "https://ocw.mit.edu/courses/18-226-probabilistic-methods-in-combinatorics-fall-2022/", "phase": "p1", "group": "Tầng 5 — Ma trận chiều cao & Lý thuyết Tính toán (#19 → #23)"}, {"num": 23, "code": "18.408", "title": "Topics in Theoretical Computer Science (PCPs)", "tag": "SM #7 · Mới/Sâu — chốt 100% danh sách SM sau 18.404 & 18.226", "folder": "./10_SM-Math-Data/41_18.408_Topics_TCS_PCPs/index.html", "notes": "./10_SM-Math-Data/41_18.408_Topics_TCS_PCPs/STUDY_NOTES.md", "ext": "https://ocw.mit.edu/courses/18-408-topics-in-theoretical-computer-science-probabilistically-checkable-proofs-fall-2022/", "phase": "p1", "group": "Tầng 5 — Ma trận chiều cao & Lý thuyết Tính toán (#19 → #23)"}, {"num": 24, "code": "6.100L", "title": "Intro to CS and Programming in Python", "tag": "6-4 Fundamental #1 · UET-Fast", "folder": "./01_Y1-Fall/03_6.100L_Intro_CS_Python/index.html", "notes": "./01_Y1-Fall/03_6.100L_Intro_CS_Python/STUDY_NOTES.md", "ext": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/", "phase": "p2", "group": "Nhóm CS, Hệ thống & AI (#24 → #32)"}, {"num": 25, "code": "6.1010", "title": "Fundamentals of Programming", "tag": "6-4 Fundamental #2, Lab GIR · UET-Fast", "folder": "./02_Y1-Spring/07_6.1010_Fundamentals_of_Programming/index.html", "notes": "./02_Y1-Spring/07_6.1010_Fundamentals_of_Programming/STUDY_NOTES.md", "ext": "https://py.mit.edu/", "phase": "p2", "group": "Nhóm CS, Hệ thống & AI (#24 → #32)"}, {"num": 26, "code": "6.1210", "title": "Introduction to Algorithms (6.006)", "tag": "6-4 Fundamental #5 · UET-Fast", "folder": "./04_Y2-Spring/13_6.1210_Algorithms_6.006/index.html", "notes": "./04_Y2-Spring/13_6.1210_Algorithms_6.006/STUDY_NOTES.md", "ext": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/", "phase": "p2", "group": "Nhóm CS, Hệ thống & AI (#24 → #32)"}, {"num": 27, "code": "6.1220[J]", "title": "Design and Analysis of Algorithms (6.046J)", "tag": "SB · UET-Fast — cộng hưởng UET.CS6003, nối sau 6.1210", "folder": "./05_Y3-Fall/18_6.1220J_Design_Analysis_Algorithms_6.046J/index.html", "notes": "./05_Y3-Fall/18_6.1220J_Design_Analysis_Algorithms_6.046J/STUDY_NOTES.md", "ext": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/", "phase": "p2", "group": "Nhóm CS, Hệ thống & AI (#24 → #32)"}, {"num": 28, "code": "6.3900", "title": "Introduction to Machine Learning (6.036)", "tag": "SB · UET-Fast", "folder": "./05_Y3-Fall/17_6.3900_Machine_Learning_6.036/index.html", "notes": "./05_Y3-Fall/17_6.3900_Machine_Learning_6.036/STUDY_NOTES.md", "ext": "https://introml.mit.edu/", "phase": "p2", "group": "Nhóm CS, Hệ thống & AI (#24 → #32)"}, {"num": 29, "code": "6.3000", "title": "Signal Processing (6.003)", "tag": "SB · UET-Fast — Fourier & tín hiệu trước 6.7470", "folder": "./06_Y3-Spring/23_6.3000_Signal_Processing_6.003/index.html", "notes": "./06_Y3-Spring/23_6.3000_Signal_Processing_6.003/STUDY_NOTES.md", "ext": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/", "phase": "p2", "group": "Nhóm CS, Hệ thống & AI (#24 → #32)"}, {"num": 30, "code": "6.5931", "title": "Hardware Architecture for Deep Learning (6.5930)", "tag": "SB · Trạm nghỉ Systems/Hardware", "folder": "./08_Y4-Spring/30_6.5931_Hardware_Arch_DL_6.5930/syllabus.html", "notes": "./08_Y4-Spring/30_6.5931_Hardware_Arch_DL_6.5930/STUDY_NOTES.md", "ext": "https://csg.csail.mit.edu/6.5930/", "phase": "p2", "group": "Nhóm CS, Hệ thống & AI (#24 → #32)"}, {"num": 31, "code": "6.4210", "title": "Robotic Manipulation", "tag": "SB · Ứng dụng tổng hợp sau 6.3900, 6.C571J, 6.7220J", "folder": "./08_Y4-Spring/29_6.4210_Robotic_Manipulation/textbook_html/index.html", "notes": "./08_Y4-Spring/29_6.4210_Robotic_Manipulation/STUDY_NOTES.md", "ext": "https://manipulation.csail.mit.edu/", "phase": "p2", "group": "Nhóm CS, Hệ thống & AI (#24 → #32)"}, {"num": 32, "code": "6.4590[J]", "title": "Foundations of Information Policy", "tag": "SB · Trạm nghỉ Policy/CI-M", "folder": "./07_Y4-Fall/27_6.4590J_Information_Policy/index.html", "notes": "./07_Y4-Fall/27_6.4590J_Information_Policy/STUDY_NOTES.md", "ext": "https://internetpolicy.mit.edu/6.4590/", "phase": "p2", "group": "Nhóm CS, Hệ thống & AI (#24 → #32)"}, {"num": 33, "code": "8.01", "title": "Classical Mechanics", "tag": "Science GIR #2 · UET-Fast", "folder": "./01_Y1-Fall/02_8.01SC_Classical_Mechanics/index.html", "notes": "./01_Y1-Fall/02_8.01SC_Classical_Mechanics/STUDY_NOTES.md", "ext": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/", "phase": "p2", "group": "Nhóm Khoa học Tự nhiên GIR (#33 → #36)"}, {"num": 34, "code": "8.02", "title": "Electricity and Magnetism", "tag": "Science GIR #4 · UET-Fast", "folder": "./02_Y1-Spring/06_8.02_Electricity_and_Magnetism/index.html", "notes": "./02_Y1-Spring/06_8.02_Electricity_and_Magnetism/STUDY_NOTES.md", "ext": "https://ocw.mit.edu/courses/8-02-physics-ii-electricity-and-magnetism-spring-2007/", "phase": "p2", "group": "Nhóm Khoa học Tự nhiên GIR (#33 → #36)"}, {"num": 35, "code": "5.111", "title": "Principles of Chemical Science", "tag": "Science GIR #5 · Mới/Sâu", "folder": "./02_Y1-Spring/08_5.111SC_Principles_of_Chemical_Science/index.html", "notes": "./02_Y1-Spring/08_5.111SC_Principles_of_Chemical_Science/STUDY_NOTES.md", "ext": "https://ocw.mit.edu/courses/5-111sc-principles-of-chemical-science-fall-2014/", "phase": "p2", "group": "Nhóm Khoa học Tự nhiên GIR (#33 → #36)"}, {"num": 36, "code": "7.016", "title": "Introductory Biology", "tag": "Science GIR #6 · Mới/Sâu", "folder": "./03_Y2-Fall/11_7.016_Introductory_Biology/index.html", "notes": "./03_Y2-Fall/11_7.016_Introductory_Biology/STUDY_NOTES.md", "ext": "https://ocw.mit.edu/courses/7-016-introductory-biology-fall-2018/", "phase": "p2", "group": "Nhóm Khoa học Tự nhiên GIR (#33 → #36)"}, {"num": 37, "code": "24.00", "title": "Problems of Philosophy", "tag": "HASS-H, CI-H #1, Philosophy #1 · Mới/Sâu", "folder": "./01_Y1-Fall/04_24.00_Problems_of_Philosophy/index.html", "notes": "./01_Y1-Fall/04_24.00_Problems_of_Philosophy/STUDY_NOTES.md", "ext": "https://ocw.mit.edu/courses/24-00-problems-of-philosophy-fall-2019/", "phase": "p2", "group": "Nhóm Triết học & HASS (#37 → #44)"}, {"num": 38, "code": "24.241", "title": "Logic I", "tag": "HASS-H, Philosophy #2 · Mới/Sâu", "folder": "./03_Y2-Fall/12_24.241_Logic_I/index.html", "notes": "./03_Y2-Fall/12_24.241_Logic_I/STUDY_NOTES.md", "ext": "https://ocw.mit.edu/courses/24-241-logic-i-fall-2009/", "phase": "p2", "group": "Nhóm Triết học & HASS (#37 → #44)"}, {"num": 39, "code": "24.09", "title": "Minds and Machines", "tag": "HASS-H, CI-H #2, Philosophy #3 · Mới/Sâu", "folder": "./04_Y2-Spring/16_24.09_Minds_and_Machines/index.html", "notes": "./04_Y2-Spring/16_24.09_Minds_and_Machines/STUDY_NOTES.md", "ext": "https://ocw.mit.edu/courses/24-09-minds-and-machines-fall-2011/", "phase": "p2", "group": "Nhóm Triết học & HASS (#37 → #44)"}, {"num": 40, "code": "24.118", "title": "Paradox and Infinity", "tag": "SB · Trạm nghỉ Triết học #4", "folder": "./05_Y3-Fall/20_24.118_Paradox_and_Infinity/index.html", "notes": "./05_Y3-Fall/20_24.118_Paradox_and_Infinity/STUDY_NOTES.md", "ext": "https://ocw.mit.edu/courses/24-118-paradox-and-infinity-spring-2019/", "phase": "p2", "group": "Nhóm Triết học & HASS (#37 → #44)"}, {"num": 41, "code": "9.00SC", "title": "Introduction to Psychology", "tag": "SB · Trạm nghỉ HASS-S", "folder": "./06_Y3-Spring/24_9.00SC_Intro_to_Psychology/index.html", "notes": "./06_Y3-Spring/24_9.00SC_Intro_to_Psychology/STUDY_NOTES.md", "ext": "https://ocw.mit.edu/courses/9-00sc-introduction-to-psychology-fall-2011/", "phase": "p2", "group": "Nhóm Triết học & HASS (#37 → #44)"}, {"num": 42, "code": "24.900", "title": "Introduction to Linguistics", "tag": "SB · Trạm nghỉ HASS-S", "folder": "./07_Y4-Fall/28_24.900_Intro_to_Linguistics/index.html", "notes": "./07_Y4-Fall/28_24.900_Intro_to_Linguistics/STUDY_NOTES.md", "ext": "https://ocw.mit.edu/courses/24-900-introduction-to-linguistics-spring-2022/", "phase": "p2", "group": "Nhóm Triết học & HASS (#37 → #44)"}, {"num": 43, "code": "24.251", "title": "Introduction to Philosophy of Language", "tag": "SB · Trạm nghỉ Triết học #5 — nối sau 24.900", "folder": "./08_Y4-Spring/31_24.251_Philosophy_of_Language/index.html", "notes": "./08_Y4-Spring/31_24.251_Philosophy_of_Language/STUDY_NOTES.md", "ext": "https://ocw.mit.edu/courses/24-251-introduction-to-philosophy-of-language-fall-2011/", "phase": "p2", "group": "Nhóm Triết học & HASS (#37 → #44)"}, {"num": 44, "code": "21M.011", "title": "Introduction to Western Music", "tag": "SB · Trạm nghỉ Nghệ thuật & Tổng kết tốt nghiệp", "folder": "./08_Y4-Spring/32_21M.011_Western_Music/index.html", "notes": "./08_Y4-Spring/32_21M.011_Western_Music/STUDY_NOTES.md", "ext": "https://ocw.mit.edu/courses/21m-011-introduction-to-western-music-fall-2024/", "phase": "p2", "group": "Nhóm Triết học & HASS (#37 → #44)"}];
+    const KEY = "mit_challenge_44_done_v1";
+    let doneMap = JSON.parse(localStorage.getItem(KEY) || "{}");
+    let currentFilter = "all";
+
+    function save() { localStorage.setItem(KEY, JSON.stringify(doneMap)); }
+
+    function render() {
+      const app = document.getElementById("app");
+      app.innerHTML = "";
+      const doneCount = COURSES.filter(c => doneMap[c.code]).length;
+      const pct = Math.round((doneCount / COURSES.length) * 100);
+      document.getElementById("stats").textContent = Completed: ${doneCount} / ${COURSES.length} (${pct}%);
+
+      const filtered = COURSES.filter(c => {
+        if (currentFilter === "p1") return c.phase === "p1";
+        if (currentFilter === "p2") return c.phase === "p2";
+        if (currentFilter === "todo") return !doneMap[c.code];
+        return true;
+      });
+
+      const groups = [];
+      for (const c of filtered) {
+        let g = groups.find(x => x.name === c.group);
+        if (!g) { g = { name: c.group, items: [] }; groups.push(g); }
+        g.items.push(c);
+      }
+
+      for (const g of groups) {
+        const h = document.createElement("h2");
+        h.className = "group-title";
+        h.textContent = g.name;
+        app.appendChild(h);
+
+        const table = document.createElement("table");
+        table.innerHTML = 
+          <thead>
+            <tr>
+              <th class="col-check">Done</th>
+              <th class="col-num">#</th>
+              <th class="col-code">Course</th>
+              <th>Title</th>
+              <th class="col-pace">Pace</th>
+              <th class="col-links">Resources</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        ;
+        const tbody = table.querySelector("tbody");
+        for (const c of g.items) {
+          const isDone = !!doneMap[c.code];
+          const isFast = c.tag.includes("UET-Fast");
+          const tr = document.createElement("tr");
+          if (isDone) tr.className = "done";
+          tr.innerHTML = 
+            <td class="col-check"><input type="checkbox" ${isDone ? "checked" : ""} /></td>
+            <td class="col-num">${String(c.num).padStart(2, "0")}</td>
+            <td class="col-code">${c.code}</td>
+            <td><a class="course-link" href="${c.ext}" target="_blank" rel="noopener noreferrer">${c.title}</a></td>
+            <td class="col-pace"><span class="badge ${isFast ? "fast" : ""}">${isFast ? "UET-Fast" : "Deep"}</span></td>
+            <td class="col-links">
+              ${c.notes ? <a href="${c.notes}">Notes</a> : ""}
+              ${c.ext ? <a href="${c.ext}" target="_blank">OCW</a> : ""}
+            </td>
+          ;
+          tr.querySelector("input").addEventListener("change", (e) => {
+            doneMap[c.code] = e.target.checked;
+            save();
+            render();
+          });
+          tbody.appendChild(tr);
+        }
+        app.appendChild(table);
+      }
+    }
+
+    document.querySelectorAll(".tab").forEach(b => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach(x => x.classList.remove("active"));
+        b.classList.add("active");
+        currentFilter = b.dataset.filter;
+        render();
+      });
+    });
+    render();
+  </script>
+</body>
+</html>
