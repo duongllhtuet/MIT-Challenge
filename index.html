@@ -241,8 +241,8 @@
             <td><a class="course-link" href="${c.ext}" target="_blank" rel="noopener noreferrer">${c.title}</a></td>
             <td class="col-pace"><span class="badge ${isFast ? "fast" : ""}">${isFast ? "UET-Fast" : "Deep"}</span></td>
             <td class="col-links">
-              ${c.notes ? <a href="${c.notes}">Notes</a> : ""}
-              ${c.ext ? <a href="${c.ext}" target="_blank">OCW</a> : ""}
+              
+              ${c.ext ? `<a href="${c.ext}" target="_blank">OCW</a>` : ""}
             </td>
           ;
           tr.querySelector("input").addEventListener("change", (e) => {
